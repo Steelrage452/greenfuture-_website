@@ -1,0 +1,56 @@
+:root{
+  --green-600:#1b5e3a;
+  --green:#28a745;
+  --surface:#ffffff;
+  --bg:#f4f9f4;
+  --muted:#264f39;
+  --max-width:1000px;
+}
+/* Fluid base font-size: 14px at 320px up to 18px at 1280px */
+html{font-family: Poppins, system-ui, Arial, sans-serif; -webkit-font-smoothing:antialiased}
+html {font-size: calc(14px + (18 - 14) * ((100vw - 320px) / (1280 - 320)) );}
+body{background:var(--bg);color:#0f2b1e;margin:0;padding:0}
+img,svg{max-width:100%;height:auto;display:block}
+/* Header */
+header{padding:56px 20px;min-height:180px;background-position:center;background-size:cover}
+header h1{font-weight:700;margin:0;font-size:clamp(1.4rem,1.8vw,2rem)}
+header p{margin:6px 0 0}
+/* Nav fallback: responsive stacking */
+nav{display:flex;gap:8px;align-items:center}
+nav a{display:inline-block}
+@media (max-width:720px){
+  nav{position:static;flex-wrap:wrap;justify-content:center;padding:10px 6px}
+  nav a{padding:8px 10px;background:rgba(0,0,0,0.12);border-radius:10px}
+}
+/* Main surface spacing (ensure not overlapping header) */
+main{max-width:var(--max-width);margin:24px auto;padding:18px;border-radius:12px;background:var(--surface)}
+/* Generic cards */
+.card, .contact-card{border-radius:10px;padding:14px;background:linear-gradient(180deg,#fff,#fbfff9);box-shadow:0 8px 18px rgba(8,34,18,0.04)}
+/* Forms and controls */
+input,textarea,button{font-family:inherit}
+input,textarea{width:100%;box-sizing:border-box}
+button{cursor:pointer}
+@media (max-width:640px){
+  button[type="submit"]{width:100%;display:block}
+}
+/* Page nav (prev/next) responsive */
+.page-nav{max-width:var(--max-width);margin:18px auto;display:flex;gap:12px}
+.page-nav a{flex:1}
+@media (max-width:640px){
+  .page-nav{flex-direction:column}
+  .page-nav a{width:100%}
+}
+/* Footer ensure visible */
+footer{padding:16px 12px;background:linear-gradient(180deg,var(--green-600),#14512f);color:#fff;text-align:center}
+/* Gallery responsiveness */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+/* Prevent horizontal overflow */
+*{max-width:100%}
+/* Small adjustments for elements that used negative margins */
+main[style], .main{margin-top:0 !important}
+/* Make sure hero background text is readable on small screens */
+header h1, header p{ text-shadow: 0 2px 10px rgba(0,0,0,0.28) }
+/* Utility */
+.hidden{display:none}
+/* Improve tap targets */
+a,button,input,textarea{touch-action:manipulation}
